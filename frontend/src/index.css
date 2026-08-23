@@ -1,0 +1,10 @@
+@import "tailwindcss";
+
+/* Estilos globales para toda la aplicación */
+body {
+  background-color: #ffffff;
+  color: #d1d5db; /* text-gray-300 */
+  font-family: system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
