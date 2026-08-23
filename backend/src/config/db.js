@@ -1,21 +1,28 @@
 import pg from 'pg';
 import dotenv from 'dotenv';
 
-// Cargar variables de entorno desde el archivo .env
 dotenv.config();
 
 const { Pool } = pg;
 
-// Configuración del pool de conexiones
-const pool = new Pool({
-  user: process.env.DB_USER,
-  password: process.env.DB_PASSWORD,
-  host: process.env.DB_HOST,
-  port: process.env.DB_PORT,
-  database: process.env.DB_NAME,
-});
+const isProduction = process.env.NODE_ENV === 'production';
 
-// Método helper para ejecutar consultas SQL en cualquier parte del código
+const pool = new Pool(
+  process.env.DATABASE_URL
+    ? {
+        connectionString: process.env.DATABASE_URL,
+        ssl: { rejectUnauthorized: false },
+      }
+    : {
+        user: process.env.DB_USER,
+        password: process.env.DB_PASSWORD,
+        host: process.env.DB_HOST,
+        port: process.env.DB_PORT || 5432,
+        database: process.env.DB_NAME,
+        ssl: isProduction ? { rejectUnauthorized: false } : false,
+      }
+);
+
 export const query = (text, params) => pool.query(text, params);
 
 export default pool;
