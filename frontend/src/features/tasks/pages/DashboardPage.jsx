@@ -4,7 +4,7 @@ import { useTaskManager } from '../hooks/useTaskManager';
 import { TaskSidebar } from '../components/TaskSidebar';
 import { TaskList } from '../components/TaskList';
 import { TaskModal } from '../components/TaskModal';
-import { InlineError } from '../../../shared/components/feedback/InlineError';
+import { InlineError } from '../../../shared/components/error/InlineError';
 
 export default function DashboardPage() {
   const {

@@ -3,7 +3,7 @@ import Home from '../pages/Home';
 import LoginPage from '../features/auth/pages/LoginPage';
 import SignupPage from '../features/auth/pages/SignupPage';
 import DashboardPage from '../features/tasks/pages/DashboardPage';
-import ProtectedRoute from '../routes/ProtectedRoute';
+import ProtectedRoute from './ProtectedRoute';
 
 export function AppRouter() {
   return (
