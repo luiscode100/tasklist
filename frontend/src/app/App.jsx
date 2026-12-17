@@ -1,5 +1,5 @@
 import { AppRouter } from './router';
-import { ErrorBoundary } from '../shared/components/feedback/ErrorBoundary';
+import { ErrorBoundary } from '../shared/components/error/ErrorBoundary';
 
 export default function App() {
   return (

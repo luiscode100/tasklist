@@ -3,6 +3,7 @@ import jwt from 'jsonwebtoken';
 import { UserRepository } from '../repositories/user.repository.js';
 
 export const AuthService = {
+  
   // Lógica para registrar un usuario
   register: async ({ email, password }) => {
     const existingUser = await UserRepository.findByEmail(email);

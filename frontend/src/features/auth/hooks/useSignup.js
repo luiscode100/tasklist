@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { useAuth } from '../../../context/useAuth';
+import { useAuth } from '../../../context/AuthContext';
 
 export function useSignup() {
   const [email, setEmail] = useState('');

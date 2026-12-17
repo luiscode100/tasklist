@@ -1,13 +1,13 @@
-import { useState, useEffect } from 'react';
+import { createContext, useContext, useState, useEffect } from 'react';
 import { authService } from '../features/auth/services/authService';
-import { AuthContext } from './authContext';
+
+const AuthContext = createContext(null);
 
 export const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(null);
   const [token, setToken] = useState(localStorage.getItem('token') || null);
   const [loading, setLoading] = useState(true);
 
-  // Al cargar la app, recuperamos el usuario guardado si existe el token
   useEffect(() => {
     const savedUser = localStorage.getItem('user');
     if (token && savedUser) {
@@ -16,10 +16,8 @@ export const AuthProvider = ({ children }) => {
     setLoading(false);
   }, [token]);
 
-  // Función para Iniciar Sesión
   const login = async (credentials) => {
     const data = await authService.login(credentials);
-    // Guardamos en estado y localStorage
     setToken(data.token);
     setUser(data.user);
     localStorage.setItem('token', data.token);
@@ -27,12 +25,10 @@ export const AuthProvider = ({ children }) => {
     return data;
   };
 
-  // Función para Registro
   const register = async (userData) => {
     return authService.register(userData);
   };
 
-  // Función para Cerrar Sesión
   const logout = () => {
     setToken(null);
     setUser(null);
@@ -45,4 +41,12 @@ export const AuthProvider = ({ children }) => {
       {!loading && children}
     </AuthContext.Provider>
   );
+};
+
+export const useAuth = () => {
+  const context = useContext(AuthContext);
+  if (!context) {
+    throw new Error('useAuth must be used within an AuthProvider');
+  }
+  return context;
 };
