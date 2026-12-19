@@ -1,0 +1,24 @@
+stages:
+  - test
+
+default:
+  tags:
+    - local
+    - docker
+
+test-backend:
+  stage: test
+  image: node:22-alpine
+  script:
+    - cd backend
+    - npm ci
+    - npm test
+
+build-frontend:
+  stage: test
+  image: node:22-alpine
+  script:
+    - cd frontend
+    - npm ci
+    - npm run lint
+    - npm run build
