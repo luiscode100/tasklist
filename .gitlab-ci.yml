@@ -1,5 +1,6 @@
 stages:
   - test
+  - analyze
 
 default:
   tags:
@@ -22,3 +23,9 @@ build-frontend:
     - npm ci
     - npm run lint
     - npm run build
+
+sonarqube:
+  stage: analyze
+  image: sonarsource/sonar-scanner-cli:11
+  script:
+    - sonar-scanner
